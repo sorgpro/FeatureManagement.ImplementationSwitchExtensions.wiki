@@ -42,7 +42,7 @@ Feature toggles or feature flags are variables that are used within conditional 
 
 Blocks within these conditional statements can be enabled or disabled depending on the value of the function switch. This allows developers to control the execution flow of their software and bypass functionality that should not be executed.
 
-![](IM1.png)
+![](https://github.com/sorgpro/FeatureManagement.ImplementationSwitchExtensions/assets/31563331/e5f6b4e9-ef78-4cfe-8e05-5e06f4c0887e)
 
 Toggles can be used in the following scenarios:
 
@@ -149,18 +149,15 @@ Let's create an application on which we will work out the isolation of a microse
 
 Step 1: Create an empty ASP.NET Core WebAPI application
 
-![](IM2.png)
+![](https://github.com/sorgpro/FeatureManagement.ImplementationSwitchExtensions/assets/31563331/c738eb81-d7c8-44cb-a0d5-411ef71d243a)
 
 At this point enter the name of the project and choose the target platform .NET 5.0 (*the current version at the time of writing the example - editor's note*)
 
-![](IM3.png)
+![](https://github.com/sorgpro/FeatureManagement.ImplementationSwitchExtensions/assets/31563331/0324fcef-e652-47b7-8095-a3d0af628691)
 
 Now you can run the application and check its default functionality.
 
 The application generation wizard has generated controller code that generates a random weather forecast.
-
-
-
 
 ``` C#
 public class WeatherForecastController : ControllerBase 
@@ -351,17 +348,17 @@ public void ConfigureServices(IServiceCollection services)
 
 You could use the [documentation](https://openweathermap.org/forecast5) on the site and write the response models manually, but you can go the simple way. With a little modification of the source code we get a response from the server in the form of a string. After executing the context menu command "Quick check" for the response variable, its current value is displayed:
 
-![](IM4.png)
+![](https://github.com/sorgpro/FeatureManagement.ImplementationSwitchExtensions/assets/31563331/b5665dba-824a-4257-bb3a-e907d5182b55)
 
 Copy the value to the clipboard, then, after stopping the debugging and moving the cursor to the end of the file, run the following command:
 
-![](IM5.img)
+![](https://github.com/sorgpro/FeatureManagement.ImplementationSwitchExtensions/assets/31563331/3ff9accd-c87a-427f-99c9-314e365a1e4e)
 
 Now the `Rootobject` class is renamed to `Response`. All classes are separated into separate files, which are placed in the `Models/OpenWeather` folder, and the namespaces are put in order. The original `WeatherForecast` controller response class has been renamed to `WeatherForecastResponse` and moved to the `Models` folder.
 
 This is the structure of the project:
 
-![](IM6.png)
+![](https://github.com/sorgpro/FeatureManagement.ImplementationSwitchExtensions/assets/31563331/a4498300-fa0e-4450-89fd-9962deea937c)
 
 > This approach to model generation has disadvantages: depending on the current value in the text, integer types may be used instead of floating-point types or separate classes will not be generated at all if fields have null value. So it is still worth checking the documentation.
 
@@ -436,7 +433,7 @@ public class WeatherForecastController
 
 At this point, we have a finished application. Now you can run it and test its combat functionality.
 
-![](IM7.png)
+![](https://github.com/sorgpro/FeatureManagement.ImplementationSwitchExtensions/assets/31563331/16894315-fd99-484b-84b6-e531ef7e804e)
 
 ## What's next?
 
